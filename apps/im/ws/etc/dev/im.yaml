@@ -1,0 +1,20 @@
+Name: im.ws
+ListenOn: 0.0.0.0:10090
+
+JwtAuth:
+  AccessSecret: woshizhu
+
+Mongo:
+  Url: "mongodb://root:easy-chat@192.168.47.129:47017"
+  Db: easy-chat
+
+# im服务和消息队列处理服务是解耦的，im向kafka生产数据，处理服务从kafka消费数据
+MsgChatTransfer:
+  Topic: msgChatTransfer # 一定要和kafka配置的Topic相同，否则kafka找不到消费的地方
+  Addrs:
+    - 192.168.47.129:9092
+
+MsgReadTransfer:
+  Topic: msgReadTransfer
+  Addrs:
+    - 192.168.47.129:9092

@@ -1,0 +1,25 @@
+Name: user.rpc
+ListenOn: 0.0.0.0:10000
+Timeout: 10000
+
+Etcd:
+  Hosts:
+  - 192.168.47.129:3379
+  Key: user.rpc
+
+MySql:
+  DataSource: root:easy-chat@tcp(192.168.47.129:13306)/easy-chat?charset=utf8mb4
+
+Redisx:
+  Host: 192.168.47.129:16379
+  Type: node
+  Pass: easy-chat
+
+Cache:
+  - Host: 192.168.47.129:16379
+    Type: node
+    Pass: easy-chat
+
+Jwt:
+  AccessSecret: woshizhu
+  AccessExpire: 8640000

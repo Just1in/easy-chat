@@ -1,0 +1,28 @@
+Name: social
+Host: 0.0.0.0
+Port: 8881
+
+SocialRpc: # rpc服务端的配置，方便找到rpc
+  Etcd:
+    Hosts:
+      - 192.168.47.129:3379
+    Key: social.rpc
+
+UserRpc:
+  Etcd:
+    Hosts:
+      - 192.168.47.129:3379
+    Key: user.rpc
+
+ImRpc:
+  Etcd:
+    Hosts:
+      - 192.168.47.129:3379
+    Key: im.rpc
+
+Redisx:
+  Host: 192.168.47.129:16379
+  Pass: easy-chat
+
+JwtAuth:
+  AccessSecret: woshizhu

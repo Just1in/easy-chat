@@ -1,0 +1,37 @@
+syntax = "v1"
+
+info (
+	title:  "用户服务的实例对象"
+	author: "bee"
+)
+
+import (
+	"domain.api"
+)
+
+// ---------- user api v1 -----------
+@server (
+	prefix: v1/user
+	group:  user
+)
+service user {
+	@doc "用户注册"
+	@handler register
+	post /register (RegisterReq) returns (RegisterResp)
+
+	@doc "用户登录"
+	@handler login
+	post /login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	prefix: v1/user
+	group:  user
+	jwt:    JwtAuth
+)
+service user {
+	@doc "获取用户信息"
+	@handler detail // 这不是路由，下边的/user才是路由
+	get /user (UserInfoReq) returns (UserInfoResp)
+}
+

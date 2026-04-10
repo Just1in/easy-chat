@@ -1,0 +1,13 @@
+host: 0.0.0.0
+jwtauth:
+    accesssecret: woshizhu
+name: user
+port: 8888
+redisx:
+    host: 192.168.47.129:16379
+    pass: easy-chat
+userrpc:
+    etcd:
+        hosts:
+            - 192.168.47.129:3379
+        key: user.rpc

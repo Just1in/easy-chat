@@ -1,0 +1,18 @@
+Name: user
+Host: 0.0.0.0
+Port: 8888
+
+UserRpc:
+  Etcd:
+    Hosts:
+      - 192.168.47.129:3379
+    Key: user.rpc
+  Timeout: 10000
+
+Redisx:
+  Host: 192.168.47.129:16379
+  Pass: easy-chat
+
+
+JwtAuth:
+  AccessSecret: woshizhu
